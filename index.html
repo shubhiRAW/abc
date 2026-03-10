@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Love Letters</title>
+
+<style>
+
+/* PAGE */
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(#ffd6e8,#fff3f7);
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+color:#d6336c;
+margin:20px 0;
+}
+
+/* GRID */
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:20px;
+padding:20px;
+max-width:700px;
+margin:auto;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:18px;
+padding:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* TEDDY */
+
+.teddy{
+width:70px;
+height:70px;
+background:#c98a54;
+border-radius:50%;
+margin:auto;
+position:relative;
+}
+
+.teddy:before,
+.teddy:after{
+content:"";
+width:24px;
+height:24px;
+background:#c98a54;
+border-radius:50%;
+position:absolute;
+top:-8px;
+}
+
+.teddy:before{left:-6px;}
+.teddy:after{right:-6px;}
+
+.eye{
+width:6px;
+height:6px;
+background:black;
+border-radius:50%;
+position:absolute;
+top:30px;
+}
+
+.eye.left{left:20px;}
+.eye.right{right:20px;}
+
+.nose{
+width:10px;
+height:8px;
+background:#5b2d1a;
+border-radius:8px;
+position:absolute;
+top:38px;
+left:50%;
+transform:translateX(-50%);
+}
+
+/* ENVELOPE */
+
+.envelope{
+width:110px;
+height:70px;
+margin:15px auto;
+position:relative;
+cursor:pointer;
+}
+
+/* BODY */
+
+.env-body{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff6b81;
+border-radius:6px;
+z-index:1;
+}
+
+/* FLAP */
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:55px solid transparent;
+border-right:55px solid transparent;
+border-top:35px solid #ff4d6d;
+transform-origin:top;
+transition:transform .6s;
+z-index:1;
+}
+
+.letter{
+position:absolute;
+width:92%;
+height:60px;
+background:white;
+border-radius:6px;
+left:4%;
+top:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:8px;
+font-size:12px;
+text-align:center;
+transform:translateY(35px);
+opacity:0;
+transition:all .6s;
+z-index:5;
+}
+
+/* OPEN STATE */
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+transform:translateY(-40px);
+opacity:1;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 4s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-10vh);
+}
+
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:fixed;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:spark 3s infinite;
+}
+
+@keyframes spark{
+
+0%,100%{opacity:0}
+
+50%{opacity:1}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧸 Shona❤️ </h1>
+
+<div class="container">
+
+<!-- CARD 1 -->
+<audio id="loveMusic" src="Love.mp3"></audio>
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">You make my world brighter ❤️</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">Every moment with you is special 💕</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">You are my favorite person 🌸</div>
+</div>
+</div>
+
+<!-- CARD 4 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">Your smile makes my day 😊</div>
+</div>
+</div>
+
+<!-- CARD 5 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">I feel lucky to know you 💖</div>
+</div>
+</div>
+
+<!-- CARD 6 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">You make my heart happy 💗</div>
+</div>
+</div>
+
+<!-- CARD 7 -->
+
+<div class="card">
+<div class="teddy">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+</div>
+
+<div class="envelope" onclick="openEnv(this)">
+<div class="env-body"></div>
+<div class="flap"></div>
+<div class="letter">I LOVE YOU 💘</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* OPEN ENVELOPE */
+
+function openEnv(env){
+
+env.classList.toggle("open")
+
+let music = document.getElementById("loveMusic")
+
+if(env.classList.contains("open") && music.paused){
+    music.play()
+}
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+
+h.style.left=Math.random()*100+"vw"
+h.style.fontSize=(16+Math.random()*20)+"px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),4000)
+
+}
+
+setInterval(createHeart,900)
+
+/* SPARKLES */
+
+for(let i=0;i<30;i++){
+
+let s=document.createElement("div")
+
+s.className="sparkle"
+
+s.style.left=Math.random()*100+"vw"
+s.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(s)
+
+}
+
+</script>
+
+</body>
+</html>
